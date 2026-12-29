@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>80s Pop Icon Matchups</title>
+    <meta
+      name="claude:search"
+      content="An eleven-slide party presentation matching friends with 1980s pop icons. Bright collage style with music-video transitions, arrow-key and button navigation, and photo frames on every slide."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bungee&family=Permanent+Marker&family=Rubik:wght@500;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/all.min.js"></script>
+  </head>
+  <body>
+    <main></main>
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <nav aria-label="Slide controls">
+      <button id="prev" aria-label="Previous slide (left arrow)">◀</button
+      ><span id="n"></span
+      ><button id="next" aria-label="Next slide (right arrow)">▶</button
+      ><button id="full" aria-label="Fullscreen (F key)">⛶</button
+      ><button id="motion" aria-pressed="true">FX on</button>
+    </nav>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+    <script>
+      const S = [
+        [
+          "Becky = Carrie Fisher",
+          "Princess Leia Icon",
+          "Becky + Leia cinnamon buns",
+          [
+            [
+              "bread-slice",
+              "Iconic Sourdough Buns",
+              "Baking artisan bread under a heated blanket.",
+            ],
+            [
+              "paw",
+              "Rebel With Pets",
+              "Animal lover just like Carrie and Gary.",
+            ],
+            [
+              "graduation-cap",
+              "Rebel Alliance Mentor",
+              "Guiding students fueled by Dr. Pepper.",
+            ],
+          ],
+          "",
+          "",
+          "img/80-becky.jpg",
+        ],
+        [
+          "TJ = Freddie Mercury",
+          "“We Will Rock You”",
+          "TJ + Freddie mustache",
+          [
+            ["gem", "We Will Rock You", "Literally teaches rocks and geology."],
+            [
+              "rocket",
+              "Flash Gordon Vibes",
+              "Space nerd meets Marvel movie buff.",
+            ],
+            [
+              "dice-d20",
+              "Epic Dungeon Master",
+              "Bohemian comedy and D&D theatrics.",
+            ],
+          ],
+          "",
+          "",
+          "img/80-tj.jpg",
+        ],
+        [
+          "Danielle = Olivia Newton-John",
+          "“Physical” Coach",
+          "Danielle + neon headband",
+          [
+            [
+              "chalkboard-user",
+              "Let’s Get Instructional",
+              "Coaching teachers with high-energy charm.",
+            ],
+            ["sun", "Sunflower Radiance", "Pure sunshine in every room."],
+            ["gifts", "Holiday Bread Icon", "Bakes bread and decks the halls."],
+          ],
+          "",
+          "",
+          "img/80-danielle.jpg",
+        ],
+        [
+          "Dax = George Michael",
+          "“Faith” & Fashion",
+          "Dax + aviator sunglasses",
+          [
+            [
+              "glasses",
+              "Peak Fashion Icon",
+              "Sharpest outfits in the senior class.",
+            ],
+            [
+              "person-swimming",
+              "Poolside Swagger",
+              "“Club Tropicana” swimmer vibes all day.",
+            ],
+            [
+              "prescription-bottle-medical",
+              "Future Rx Legend",
+              "Filling prescriptions in a leather jacket.",
+            ],
+          ],
+          "",
+          "",
+          "img/80-dax.jpg",
+        ],
+        [
+          "Zoe = Kate Bush",
+          "“Running Up That Hill”",
+          "Zoe + Kate Bush flow",
+          [
+            [
+              "person-running",
+              "Running Up That Hill",
+              "Literally fueled by fruit.",
+            ],
+            ["palette", "Artsy", "Mysterious artist vibes."],
+            [
+              "microphone-lines",
+              "Upside-Down Energy",
+              "Talk you into getting just one more piercing.",
+            ],
+          ],
+          "",
+          "",
+          "img/80-zoe.jpg",
+        ],
+        [
+          "Evie = Ann Wilson (Heart)",
+          "“Alone” & Flute",
+          "Evie + 80s Heart hair",
+          [
+            [
+              "music",
+              "Rockstar Flute Solo",
+              "Leading marching band like a frontwoman.",
+            ],
+            [
+              "car",
+              "2+ Hour Road Trip",
+              "Peak 80s power ballad romance distance.",
+            ],
+            [
+              "heart",
+              "Therapist & Swimmer",
+              "Always listening to everyone’s heartfelt ballad.",
+            ],
+          ],
+          "",
+          "",
+          "img/80-evie.jpg",
+        ],
+        [
+          "Clara = Cyndi Lauper",
+          "“Girls Just Want to Have Fun”",
+          "Clara + colorful scarves",
+          [
+            [
+              "camera",
+              "Creative Free Spirit",
+              "Art, crafting, poetry, future photographer.",
+            ],
+            ["gamepad", "Fun & Nerdy", "Mario Kart champion and Marvel fan."],
+            ["star", "True Colors", "Just her and her guinea pig."],
+          ],
+          "",
+          "",
+          "img/80-clara.jpg",
+        ],
+        [
+          "Alice = Sister Sledge",
+          "“We Are Family”",
+          "Alice + disco sparkles",
+          [
+            [
+              "users",
+              "We Are Family",
+              "Wants the whole family together always.",
+            ],
+            [
+              "cube",
+              "Gaming Superstar",
+              "Rules Roblox and builds Minecraft worlds.",
+            ],
+            [
+              "heart",
+              "Animals & Squishies",
+              "Guinea pig cuddles and squishy squad.",
+            ],
+          ],
+          "",
+          "",
+          "img/80-alice.jpg",
+        ],
+        [
+          "Isaac = MacGyver",
+          "Richard Dean Anderson",
+          "Isaac as MacGyver",
+          [
+            [
+              "screwdriver-wrench",
+              "Tech Problem Solver",
+              "Fixes websites with code and duct tape.",
+            ],
+            [
+              "book-open",
+              "Ultimate Nerd",
+              "Comic books, board games, pure nerdom.",
+            ],
+            [
+              "laptop-code",
+              "Digital Swiss Army Knife",
+              "Marketing, music, tech—he does it all.",
+            ],
+          ],
+          "",
+          "",
+          "img/80-isaac.jpg",
+        ],
+      ];
+      const ransom = (t) =>
+        t
+          .toUpperCase()
+          .split(" ")
+          .map(
+            (w) =>
+              '<span style="display:inline-block">' +
+              [...w].map((c) => `<span class="r">${c}</span>`).join("") +
+              "</span>",
+          )
+          .join('<span class="sp"></span> ');
+      const BG = [
+        ["#12c4c9", "#2b2a8f"],
+        ["#ffd21f", "#e8243c"],
+        ["#e8243c", "#ffd21f"],
+        ["#ff3e9d", "#2b2a8f"],
+        ["#2b2a8f", "#12c4c9"],
+      ];
+      const photo = (cap, src) =>
+        /*`<figure class="photo"><img data-src="${src || ""}" alt="Photo: ${cap}"><figcaption class="cap">${cap}</figcaption></figure>`;*/
+        `<figure class="photo"><img data-src="${src || ""}" alt="Photo: ${cap}"></figure>`;
+      const photowide = (cap, src) =>
+        `<figure class="photo wide"><img data-src="${src || ""}" alt="Photo: ${cap}"></figure>`;
+      const tapes = (i) =>
+        `<i class="tape" style="--c:${BG[(i + 2) % 5][0]};--r:-18deg;left:-120px;bottom:40px;width:620px;height:100px"></i><i class="tape" style="--c:${BG[(i + 3) % 5][0]};--r:24deg;right:-140px;top:30px;width:520px;height:130px"></i>`;
+      const cover = (tag, title, sub, cap, src) =>
+        `${tapes(1)}<div class="tag">${tag}</div><h1>${ransom(title)}</h1><p>${sub}</p>${photo(cap, src)}`;
+      const last = (tag, title, sub, cap, src) =>
+        `${tapes(1)}<div class="tag">${tag}</div><h1>${ransom(title)}</h1><p>${sub}</p>${photowide(cap, src)}`;
+      const pages = [
+        cover(
+          "Party Edition",
+          "80s Pop Icon Matchups",
+          "Our friends reimagined as legendary 1980s superstars",
+          "Party on!",
+          "img/80-hero.jpg",
+        ),
+        ...S.map(
+          ([t, tag, cap, items, , , src], i) =>
+            `${tapes(i)}<h2 data-fit>${ransom(t)}</h2><div class="tag">${tag}</div><ul>${items.map(([ic, h, p], j) => `<li style="--i:${j}"><i class="fa-solid fa-${ic}"></i><div><h3>${h}</h3><p>${p}</p></div></li>`).join("")}</ul>${photo(cap, src)}`,
+        ),
+        last(
+          "Now drop the photo mashups",
+          "Thank You & Party On!",
+          "Which 80s pop icon matchup is the most accurate?",
+          "You decide",
+          "img/80-end.jpg",
+        ),
+      ];
+      const main = document.querySelector("main");
+      main.innerHTML = pages
+        .map((h, i) => {
+          const c = BG[i % 5],
+            isC = i == 0 || i == 10;
+          return `<section class="slide ${isC ? "cover" : i % 2 ? "" : "flip"}" style="--bg:${c[0]};--dot:${c[1]}"><div class="stage">${h}</div></section>`;
+        })
+        .join("");
+      document
+        .querySelectorAll("img")
+        .forEach((m) => (m.src = m.dataset.src || PH));
+      const slides = [...main.children],
+        fx = document.getElementById("fx"),
+        $ = (id) => document.getElementById(id);
+      let cur = 0,
+        busy = false,
+        lenis;
+      try {
+        lenis = new Lenis({ duration: 1.1 });
+        const raf = (t) => {
+          lenis.raf(t);
+          requestAnimationFrame(raf);
+        };
+        requestAnimationFrame(raf);
+      } catch (e) {}
+      function show(i) {
+        cur = i;
+        $("n").textContent = `${i + 1} / ${slides.length}`;
+        $("prev").disabled = !i;
+        $("next").disabled = i == slides.length - 1;
+      }
+      function fit() {
+        document.documentElement.style.setProperty(
+          "--s",
+          Math.min(innerWidth / 1600, slides[0].clientHeight / 900),
+        );
+        lenis && lenis.resize();
+        jump(slides[cur]);
+      }
+      function jump(el) {
+        lenis
+          ? lenis.scrollTo(el, { immediate: true, force: true })
+          : el.scrollIntoView();
+      }
+      function fitTitles() {
+        document.querySelectorAll("[data-fit]").forEach((h) => {
+          h.style.fontSize = "";
+          h.style.width = "max-content";
+          const w = h.offsetWidth;
+          if (w > 1420) h.style.fontSize = (70 * 1420) / w + "px";
+        });
+      }
+      let fxOn = true,
+        shot = null,
+        timer;
+      $("motion").onclick = (e) => {
+        fxOn = !fxOn;
+        e.target.textContent = fxOn ? "FX on" : "FX off";
+        e.target.setAttribute("aria-pressed", fxOn);
+      };
+      function canvas(w, h) {
+        const c = document.createElement("canvas");
+        c.width = w;
+        c.height = h;
+        return c;
+      }
+      function plain(i) {
+        const c = canvas(innerWidth, innerHeight),
+          g = c.getContext("2d"),
+          s = slides[i].style;
+        g.fillStyle = s.getPropertyValue("--bg");
+        g.fillRect(0, 0, c.width, c.height);
+        g.fillStyle = s.getPropertyValue("--dot");
+        for (let y = 0; y < c.height; y += 60)
+          for (let x = 0; x < c.width; x += 60) g.fillRect(x, y, 24, 24);
+        return c;
+      }
+      // Take a picture of a slide ahead of time so the break-up starts without a pause.
+      function snap(i) {
+        const key = i + ":" + innerWidth + "x" + innerHeight;
+        if (shot && shot.key == key) return shot.p;
+        const p = window.html2canvas
+          ? html2canvas(slides[i], {
+              scale: 1,
+              logging: false,
+              onclone: (d) => {
+                const s = d.createElement("style");
+                s.textContent =
+                  "*{animation:none!important;transition:none!important}";
+                d.head.appendChild(s);
+              },
+            }).catch(() => plain(i))
+          : Promise.resolve(plain(i));
+        shot = { key, p };
+        return p;
+      }
+      function later() {
+        clearTimeout(timer);
+        timer = setTimeout(() => snap(cur), 1100);
+      }
+      function shatter(img, style, swap) {
+        return new Promise((done) => {
+          const W = (fx.width = innerWidth),
+            H = (fx.height = innerHeight),
+            g = fx.getContext("2d"),
+            small = canvas(W, H),
+            sg = small.getContext("2d");
+          const pix = (b) => {
+            const w = Math.ceil(W / b),
+              h = Math.ceil(H / b);
+            sg.clearRect(0, 0, W, H);
+            sg.drawImage(img, 0, 0, w, h);
+            g.imageSmoothingEnabled = false;
+            g.clearRect(0, 0, W, H);
+            g.drawImage(small, 0, 0, w, h, 0, 0, w * b, h * b);
+          };
+          const size = Math.ceil(W / 20),
+            bits = [];
+          let chunky,
+            swapped = false,
+            t0;
+          fx.style.display = "block";
+          pix(1);
+          function frame(t) {
+            t0 ??= t;
+            const e = t - t0;
+            if (e < 600) {
+              pix(1 + Math.floor((e / 600) ** 2 * 39));
+              requestAnimationFrame(frame);
+              return;
+            }
+            if (!swapped) {
+              swapped = true;
+              pix(40);
+              chunky = canvas(W, H);
+              chunky.getContext("2d").drawImage(fx, 0, 0);
+              for (let y = 0; y < H; y += size)
+                for (let x = 0; x < W; x += size) {
+                  const dx = (x - W / 2) / W,
+                    dy = (y - H / 2) / H,
+                    r = Math.random();
+                  const v =
+                    style == 0
+                      ? [dx * W * 2.2, dy * H * 2.2]
+                      : style == 1
+                        ? [(r - 0.5) * W * 0.3, H * (1 + r)]
+                        : [-dy * W * 1.8 + dx * W, dx * H * 1.8 + dy * H];
+                  bits.push({
+                    x,
+                    y,
+                    vx: v[0] + (r - 0.5) * 200,
+                    vy: v[1],
+                    spin: (Math.random() - 0.5) * 9,
+                    wait: style == 1 ? (1 - y / H) * 0.25 : r * 0.2,
+                  });
+                }
+              swap();
+            }
+            const q = (e - 600) / 1000;
+            g.clearRect(0, 0, W, H);
+            for (const b of bits) {
+              const a = Math.max(0, Math.min(1, (q - b.wait) / (1 - b.wait))),
+                m = a * a,
+                s = size * (1 - a * 0.7);
+              if (a >= 1) continue;
+              g.save();
+              g.globalAlpha = 1 - m * a;
+              g.translate(b.x + size / 2 + b.vx * m, b.y + size / 2 + b.vy * m);
+              g.rotate(b.spin * m);
+              g.drawImage(
+                chunky,
+                b.x,
+                b.y,
+                size,
+                size,
+                -s / 2,
+                -s / 2,
+                s + 1,
+                s + 1,
+              );
+              g.restore();
+            }
+            if (q < 1) requestAnimationFrame(frame);
+            else {
+              fx.style.display = "none";
+              done();
+            }
+          }
+          requestAnimationFrame(frame);
+        });
+      }
+      async function go(i) {
+        i = Math.max(0, Math.min(slides.length - 1, i));
+        if (i == cur || busy) return;
+        busy = true;
+        clearTimeout(timer);
+        const from = cur,
+          swap = () => {
+            jump(slides[i]);
+            replay(slides[i]);
+          };
+        try {
+          if (fxOn) {
+            const img = await Promise.race([
+              snap(from),
+              new Promise((r) => setTimeout(() => r(plain(from)), 1500)),
+            ]);
+            show(i);
+            await shatter(img, Math.min(i, from) % 3, swap);
+          } else {
+            show(i);
+            swap();
+          }
+        } catch (e) {
+          fx.style.display = "none";
+          show(i);
+          swap();
+        }
+        busy = false;
+        later();
+      }
+      function replay(s) {
+        slides.forEach((x) => x.classList.remove("on"));
+        void s.offsetWidth;
+        s.classList.add("on");
+      }
+      // Lenis only moves between slides; wheel and swipe each step one slide with a transition.
+      lenis && lenis.stop();
+      let quiet = 0;
+      addEventListener(
+        "wheel",
+        (e) => {
+          e.preventDefault();
+          if (e.ctrlKey || Math.abs(e.deltaY) < 8) return;
+          const now = Date.now(),
+            fresh = now - quiet > 200;
+          quiet = now;
+          if (fresh) go(cur + Math.sign(e.deltaY));
+        },
+        { passive: false },
+      );
+      let ty = 0,
+        tx = 0;
+      addEventListener(
+        "touchstart",
+        (e) => {
+          ty = e.touches[0].clientY;
+          tx = e.touches[0].clientX;
+        },
+        { passive: true },
+      );
+      addEventListener(
+        "touchend",
+        (e) => {
+          const y = ty - e.changedTouches[0].clientY,
+            x = tx - e.changedTouches[0].clientX,
+            d = Math.abs(x) > Math.abs(y) ? x : y;
+          if (Math.abs(d) > 50) go(cur + Math.sign(d));
+        },
+        { passive: true },
+      );
+      $("prev").onclick = () => go(cur - 1);
+      $("next").onclick = () => go(cur + 1);
+      const full = () => {
+        const p = document.fullscreenElement
+          ? document.exitFullscreen()
+          : document.documentElement.requestFullscreen?.();
+        p?.catch(() => {});
+      };
+      $("full").onclick = full;
+      addEventListener("keydown", (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const k = e.key;
+        if (e.target.tagName == "BUTTON" && (k == " " || k == "Enter")) return;
+        if (["ArrowRight", "ArrowDown", "PageDown", " "].includes(k))
+          go(cur + 1);
+        else if (["ArrowLeft", "ArrowUp", "PageUp"].includes(k)) go(cur - 1);
+        else if (k == "Home") go(0);
+        else if (k == "End") go(10);
+        else if (k.toLowerCase() == "f") full();
+        else return;
+        e.preventDefault();
+      });
+      addEventListener("resize", () => {
+        fit();
+        later();
+      });
+      show(0);
+      fit();
+      fitTitles();
+      document.fonts.ready.then(fitTitles);
+      replay(slides[0]);
+      document.fonts.ready.then(later);
+    </script>
+  </body>
+</html>
